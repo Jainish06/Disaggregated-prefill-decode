@@ -1,0 +1,279 @@
+{
+  "label": "qwen3b_huge_prompt_split_nccl",
+  "mode": "concurrency",
+  "num_gpus": 2,
+  "config": {
+    "url": "http://127.0.0.1:8003",
+    "label": "qwen3b_huge_prompt_split_nccl",
+    "mode": "concurrency",
+    "concurrencies": "1,10,25",
+    "rates": "1,2,4,8,12",
+    "poisson_duration": 30.0,
+    "requests_multiplier": 2,
+    "prompt_words": 1600,
+    "max_new_tokens": 32,
+    "mixed_prompts": false,
+    "ttft_slo_ms": 350.0,
+    "tpot_slo_ms": 40.0,
+    "num_gpus": 2,
+    "stats_urls": "http://127.0.0.1:8001,http://127.0.0.1:8002",
+    "out_dir": "/home/ubuntu/Disaggregated-prefill-decode/results/2gpu"
+  },
+  "rows": [
+    {
+      "load_type": "concurrency",
+      "load_value": 1.0,
+      "num_requests": 4,
+      "errors": 0,
+      "wall_s": 4.922243943000012,
+      "system_tok_per_s": 26.004399920493675,
+      "tok_per_s_per_gpu": 13.002199960246838,
+      "ttft_p50_ms": 285.9453414998825,
+      "ttft_p95_ms": 286.8954605000681,
+      "ttft_p99_ms": 286.9980257000816,
+      "tpot_p50_ms": 30.433174145165992,
+      "tpot_p95_ms": 30.53928743387763,
+      "itl_p50_ms": 30.189311499952964,
+      "itl_p95_ms": 31.120536849743985,
+      "itl_p99_ms": 34.966373239835775,
+      "queue_p50_ms": 0.045471000021279906,
+      "prefill_compute_p50_ms": 277.43862299985267,
+      "kv_wait_p95_ms": 0.020098500044696266,
+      "slo_attainment_pct": 100.0,
+      "goodput_rps": 0.8126374975154274,
+      "goodput_rps_per_gpu": 0.4063187487577137,
+      "prefill_mfu_pct": 35.90173019653867,
+      "prefill_tflops": 43.441093537811795,
+      "prefill_avg_batch": 1.0,
+      "prefill_pad_waste_pct": 0.0,
+      "prefill_gpu_busy_pct": 22.516402987421856,
+      "decode_mbu_pct": 69.4852412233077,
+      "decode_mfu_pct": 0.18702549175093425,
+      "decode_gbs": 208.4557236699231,
+      "decode_avg_batch": 1.0,
+      "decode_gpu_busy_pct": 75.45960665450494,
+      "mfu_wall_pct_per_gpu": 4.112453475464238,
+      "server_stats": [
+        {
+          "role": "prefill",
+          "gpu": "NVIDIA L4",
+          "peak_tflops": 121.0,
+          "peak_mem_bw_gbs": 300.0,
+          "wall_s": 4.9261479269998745,
+          "gpu_busy_pct": 22.516402987421856,
+          "mfu_wall_pct": 8.083778250509567,
+          "phases": {
+            "prefill": {
+              "busy_s": 1.1091913189998195,
+              "calls": 4,
+              "avg_batch": 1.0,
+              "real_tokens": 8232,
+              "padding_waste_pct": 0.0,
+              "achieved_tflops": 43.441093537811795,
+              "achieved_gbs": 0.0,
+              "flops": 48184483840000.0,
+              "bytes": 0.0,
+              "mfu_busy_pct": 35.90173019653867,
+              "mbu_busy_pct": 0.0
+            }
+          }
+        },
+        {
+          "role": "decode",
+          "gpu": "NVIDIA L4",
+          "peak_tflops": 121.0,
+          "peak_mem_bw_gbs": 300.0,
+          "wall_s": 4.92558153400023,
+          "gpu_busy_pct": 75.45960665450494,
+          "mfu_wall_pct": 0.14112870041890854,
+          "phases": {
+            "decode": {
+              "busy_s": 3.716824451003504,
+              "calls": 124,
+              "avg_batch": 1.0,
+              "real_tokens": 124,
+              "padding_waste_pct": 0.0,
+              "achieved_tflops": 0.22630084501863043,
+              "achieved_gbs": 208.4557236699231,
+              "flops": 841120514048.0,
+              "bytes": 774793330688.0,
+              "mfu_busy_pct": 0.18702549175093425,
+              "mbu_busy_pct": 69.4852412233077
+            }
+          },
+          "batch_rebuild_s": 0.013587045000349462
+        }
+      ]
+    },
+    {
+      "load_type": "concurrency",
+      "load_value": 10.0,
+      "num_requests": 20,
+      "errors": 0,
+      "wall_s": 7.254354859000159,
+      "system_tok_per_s": 88.22286921985628,
+      "tok_per_s_per_gpu": 44.11143460992814,
+      "ttft_p50_ms": 1667.3959294998895,
+      "ttft_p95_ms": 3051.689897799679,
+      "ttft_p99_ms": 3051.865956359925,
+      "tpot_p50_ms": 40.20318932257837,
+      "tpot_p95_ms": 40.787134982256696,
+      "itl_p50_ms": 36.869530999865674,
+      "itl_p95_ms": 46.92596595039042,
+      "itl_p99_ms": 89.20580511027762,
+      "queue_p50_ms": 894.2577235002318,
+      "prefill_compute_p50_ms": 919.6611209999901,
+      "kv_wait_p95_ms": 0.01749000023210101,
+      "slo_attainment_pct": 5.0,
+      "goodput_rps": 0.13784823315602543,
+      "goodput_rps_per_gpu": 0.06892411657801271,
+      "prefill_mfu_pct": 32.73795214633451,
+      "prefill_tflops": 39.61292209706475,
+      "prefill_avg_batch": 2.5,
+      "prefill_pad_waste_pct": 0.0,
+      "prefill_gpu_busy_pct": 83.80982524880105,
+      "decode_mbu_pct": 58.83411254542419,
+      "decode_mfu_pct": 0.5079219985212227,
+      "decode_gbs": 176.50233763627256,
+      "decode_avg_batch": 3.297872340425532,
+      "decode_gpu_busy_pct": 94.27486170777728,
+      "mfu_wall_pct_per_gpu": 13.95823162278416,
+      "server_stats": [
+        {
+          "role": "prefill",
+          "gpu": "NVIDIA L4",
+          "peak_tflops": 121.0,
+          "peak_mem_bw_gbs": 300.0,
+          "wall_s": 7.258658550999826,
+          "gpu_busy_pct": 83.80982524880105,
+          "mfu_wall_pct": 27.43762048387906,
+          "phases": {
+            "prefill": {
+              "busy_s": 6.083469047000108,
+              "calls": 8,
+              "avg_batch": 2.5,
+              "real_tokens": 41170,
+              "padding_waste_pct": 0.0,
+              "achieved_tflops": 39.61292209706475,
+              "achieved_gbs": 0.0,
+              "flops": 240983985438720.0,
+              "bytes": 0.0,
+              "mfu_busy_pct": 32.73795214633451,
+              "mbu_busy_pct": 0.0
+            }
+          }
+        },
+        {
+          "role": "decode",
+          "gpu": "NVIDIA L4",
+          "peak_tflops": 121.0,
+          "peak_mem_bw_gbs": 300.0,
+          "wall_s": 7.2587087820002125,
+          "gpu_busy_pct": 94.27486170777728,
+          "mfu_wall_pct": 0.4788427616892611,
+          "phases": {
+            "decode": {
+              "busy_s": 6.843137666000985,
+              "calls": 188,
+              "avg_batch": 3.297872340425532,
+              "real_tokens": 620,
+              "padding_waste_pct": 0.0,
+              "achieved_tflops": 0.6145856182106794,
+              "achieved_gbs": 176.50233763627256,
+              "flops": 4205693992960.0,
+              "bytes": 1207829794816.0,
+              "mfu_busy_pct": 0.5079219985212227,
+              "mbu_busy_pct": 58.83411254542419
+            }
+          },
+          "batch_rebuild_s": 0.06946848999996291
+        }
+      ]
+    },
+    {
+      "load_type": "concurrency",
+      "load_value": 25.0,
+      "num_requests": 50,
+      "errors": 0,
+      "wall_s": 16.544197590000294,
+      "system_tok_per_s": 96.71064379496278,
+      "tok_per_s_per_gpu": 48.35532189748139,
+      "ttft_p50_ms": 6155.535506499973,
+      "ttft_p95_ms": 7485.718670799996,
+      "ttft_p99_ms": 7695.831651970029,
+      "tpot_p50_ms": 40.21308366128734,
+      "tpot_p95_ms": 40.487081669352996,
+      "itl_p50_ms": 37.176608999970995,
+      "itl_p95_ms": 47.74563449982452,
+      "itl_p99_ms": 74.36084282997399,
+      "queue_p50_ms": 5220.152051500236,
+      "prefill_compute_p50_ms": 923.1703669997842,
+      "kv_wait_p95_ms": 0.018389000024399138,
+      "slo_attainment_pct": 2.0,
+      "goodput_rps": 0.06044415237185173,
+      "goodput_rps_per_gpu": 0.030222076185925865,
+      "prefill_mfu_pct": 32.489159240756116,
+      "prefill_tflops": 39.3118826813149,
+      "prefill_avg_batch": 2.7777777777777777,
+      "prefill_pad_waste_pct": 0.0,
+      "prefill_gpu_busy_pct": 92.62187037571697,
+      "decode_mbu_pct": 57.58247327868327,
+      "decode_mfu_pct": 0.5450150269370775,
+      "decode_gbs": 172.74741983604983,
+      "decode_avg_batch": 3.629976580796253,
+      "decode_gpu_busy_pct": 96.34209604938694,
+      "mfu_wall_pct_per_gpu": 15.308572929434355,
+      "server_stats": [
+        {
+          "role": "prefill",
+          "gpu": "NVIDIA L4",
+          "peak_tflops": 121.0,
+          "peak_mem_bw_gbs": 300.0,
+          "wall_s": 16.548451750999902,
+          "gpu_busy_pct": 92.62187037571697,
+          "mfu_wall_pct": 30.092066958133397,
+          "phases": {
+            "prefill": {
+              "busy_s": 15.327485529999194,
+              "calls": 18,
+              "avg_batch": 2.7777777777777777,
+              "real_tokens": 102940,
+              "padding_waste_pct": 0.0,
+              "achieved_tflops": 39.3118826813149,
+              "achieved_gbs": 0.0,
+              "flops": 602552312954880.0,
+              "bytes": 0.0,
+              "mfu_busy_pct": 32.489159240756116,
+              "mbu_busy_pct": 0.0
+            }
+          }
+        },
+        {
+          "role": "decode",
+          "gpu": "NVIDIA L4",
+          "peak_tflops": 121.0,
+          "peak_mem_bw_gbs": 300.0,
+          "wall_s": 16.54906285600009,
+          "gpu_busy_pct": 96.34209604938694,
+          "mfu_wall_pct": 0.5250789007353113,
+          "phases": {
+            "decode": {
+              "busy_s": 15.943714032001026,
+              "calls": 427,
+              "avg_batch": 3.629976580796253,
+              "real_tokens": 1550,
+              "padding_waste_pct": 0.0,
+              "achieved_tflops": 0.6594681825938637,
+              "achieved_gbs": 172.74741983604983,
+              "flops": 10514372116480.0,
+              "bytes": 2754235461632.0,
+              "mfu_busy_pct": 0.5450150269370775,
+              "mbu_busy_pct": 57.58247327868327
+            }
+          },
+          "batch_rebuild_s": 0.16501957600075912
+        }
+      ]
+    }
+  ]
+}
